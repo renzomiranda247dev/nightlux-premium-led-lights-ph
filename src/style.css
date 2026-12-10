@@ -57,6 +57,7 @@
   .hero h1 em{font-style:normal;color:var(--bright)}
   .hero-copy>p:not(.eyebrow){max-width:36ch;color:#e2e2e6;margin:1.45rem 0}
   .video-control{position:absolute;bottom:1.25rem;right:var(--gutter)}
+  .video-control:not(:focus-visible){clip-path:inset(50%)}
   .spark-background{
     position:relative;
     isolation:isolate;

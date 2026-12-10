@@ -72,9 +72,11 @@ test('video selects one source, responds to rotation, and falls back on error or
   await expect(page.getByRole('button', { name: 'Pause hero video' })).toBeVisible();
   await expect.poll(() => video.evaluate(el => el.duration)).toBeGreaterThan(9.9);
   expect([...new Set(videoRequests)]).toEqual(['/media/hero/portrait.mp4']);
-  await page.getByRole('button', { name: 'Pause hero video' }).click();
+  const pause = page.getByRole('button', { name: 'Pause hero video' });
+  await expect(pause).toHaveCSS('clip-path', 'inset(50%)');
+  await pause.press('Enter');
   await expect.poll(() => video.evaluate(el => el.paused)).toBe(true);
-  await page.getByRole('button', { name: 'Play hero video' }).click();
+  await page.getByRole('button', { name: 'Play hero video' }).press('Enter');
   await expect.poll(() => video.evaluate(el => el.paused)).toBe(false);
   await page.setViewportSize({ width: 667, height: 375 });
   await expect(video).toHaveAttribute('src', /landscape\.mp4$/);
