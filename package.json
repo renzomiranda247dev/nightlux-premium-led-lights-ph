@@ -1,0 +1,35 @@
+{
+  "name": "nightlux",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test tests/products.test.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "test:browser": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/renzomiranda247dev/nightlux-premium-led-lights-ph.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/renzomiranda247dev/nightlux-premium-led-lights-ph/issues"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "private": true
+}
